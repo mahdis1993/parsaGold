@@ -1,0 +1,29 @@
+
+<div class="banner-page" fxLayout="row" fxLayout.lt-md="column" fxLayoutGap="16px">
+  <aside class="left-column" fxFlex="30%">
+    <div class="card" *ngFor="let c of leftImages">
+      <img [src]="c.src" [alt]="c.alt">
+      <!-- <span>{{c.text}}</span> -->
+    </div>
+  </aside>
+
+  <section class="right-slider" fxFlex="70%">
+    <div class="slider">
+      <div class="slide" *ngFor="let s of slides1; let i = index" [class.active]="i === currentIndex">
+        <img [src]="s.src" [alt]="s.alt">
+      </div>
+    </div>
+    <div class="controls">
+      <button (click)="prev1()" aria-label="قبلی">‹</button>
+      <button (click)="next1()" aria-label="بعدی">›</button>
+    </div>
+  </section>
+</div>
+
+<!-- <app-slider-besonders></app-slider-besonders> -->
+
+<app-slides-slider ></app-slides-slider>
+<app-unterlagen [items]="itemIntergraids"></app-unterlagen>
+
+
+

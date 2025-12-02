@@ -1,0 +1,55 @@
+<!-- contact-page.component.html -->
+<section class="contact-section">
+  <div class="container">
+    <h1 class="title">
+      تماس با ما
+    </h1>
+
+    <div class="contact-grid">
+      <form class="contact-form" (ngSubmit)="onSubmit()" #contactForm="ngForm" novalidate>
+        <div class="form-row">
+          <label for="name">نام</label>
+          <input id="name" name="name" type="text" required [(ngModel)]="model.name" placeholder="نام شما" />
+        </div>
+
+        <div class="form-row">
+          <label for="email">ایمیل</label>
+          <input id="email" name="email" type="email" required [(ngModel)]="model.email" placeholder="name@example.com" />
+        </div>
+
+        <div class="form-row">
+          <label for="subject">موضوع</label>
+          <input id="subject" name="subject" type="text" [(ngModel)]="model.subject" placeholder="موضوع پیام" />
+        </div>
+
+        <div class="form-row">
+          <label for="message">پیام</label>
+          <textarea id="message" name="message" rows="5" required [(ngModel)]="model.message" placeholder="متن پیام شما..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="!contactForm.form.valid" class="btn-primary">ارسال پیام</button>
+        </div>
+      </form>
+
+      <aside class="contact-info" aria-label="اطلاعات تماس">
+        <div class="info-item">
+          <span class="icon">📍</span>
+          <div>آدرس دفتر</div>
+          <div>
+            تهران،ایران</div>
+        </div>
+        <div class="info-item">
+          <span class="icon">✉️</span>
+          <div>ایمیل</div>
+          <div>info@example.com</div>
+        </div>
+        <div class="info-item">
+          <span class="icon">☎️</span>
+          <div>تلفن</div>
+          <div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

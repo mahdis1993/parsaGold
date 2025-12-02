@@ -1,0 +1,142 @@
+
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+// style.scss  
+
+// 1) تعریف متغیرهای رنگی / تم‌ها (SCSS vars)  
+$gold-main: #D4AF37;  
+$gold-light: #F6E27F;  
+$black-deep: #121212;  
+$white-cream: #FAF7F0;  
+$beige: #E8DCC0;  
+$gray-soft: #B4B4B4;  
+$border-color: rgba($gold-main, 0.3);  
+$hover-color: $gold-light;  
+$title-color: #040202;
+// تایپوگرافی  
+$font-main: 'Playfair Display', serif; // تیترها – لوکس  
+$font-body: 'Poppins', sans-serif;     // متن‌ها – خوانا و مدرن  
+
+// تم پایه  
+$bg: $white-cream;  
+$text: $black-deep;  
+$surface: #FFFFFF;  
+$muted: $gray-soft;  
+$shadow: 0 4px 12px rgba(0,0,0,.08);  
+
+:root {
+  --bg: #F6E6D9; /* پایه کرم طلایی کمرنگ */
+  --text: #2C2C2C;
+}
+html, body {
+  // background-color: var(--bg);
+  color: var(--text);
+}
+
+// تم‌های قابل سوئیچ  
+.theme-classic {  
+  // override برای کلاسیک روی کل صفحه  
+  $bg: $white-cream;  
+  $text: $black-deep;  
+  $surface: #FFFFFF;  
+  $border: $border-color;  
+  $shadow: $shadow;  
+}  
+.theme-light {  
+  $bg: #fffdf6;  
+  $text: #2a2a2a;  
+  $surface: #ffffff;  
+  $border: rgba(0,0,0,.15);  
+  $shadow: 0 6px 14px rgba(0,0,0,.08);  
+}  
+.theme-dark {  
+  $bg: #0f0f0f;  
+  $text: #eaeaea;  
+  $surface: #171717;  
+  $border: #333;  
+  $shadow: 0 6px 16px rgba(0,0,0,.4);  
+}  
+
+// 2) پایه (ریسکات، rtl، تایپوگرافی)  
+* { box-sizing: border-box; }  
+html, body { height: 100%; }  
+html { direction: rtl; } // برای فارسی  
+body {  
+  margin: 0;  
+  font-family: $font-body;  
+  color: $text;  
+  background-color: $bg;  
+  line-height: 1.6;  
+  font-size: 15px;  
+}  
+h1, h2, h3 {  
+  font-family: $font-main;  
+  color: $gold-main;  
+  font-weight: 600;  
+}  
+h1 { font-size: 2.5rem; }  
+h2 { font-size: 2rem; }  
+h3 { font-size: 1.5rem; }  
+p { color: $text; font-size: 1rem; }  
+
+/* 3) ساختار عمومی */  
+.container {  
+  max-width: 1120px;  
+  margin: 0 auto;  
+  padding: 0 20px;  
+}  
+.header {  
+  background: linear-gradient(90deg, $bg 0%, #fff);  
+  border-bottom: 1px solid rgba(0,0,0,.08);  
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);  
+  padding: 14px 0;  
+}  
+.brand { display: flex; align-items: center; gap: 12px; }  
+.brand__logo {  
+  width: 40px; height: 40px; border-radius: 8px;  
+  background: radial-gradient(circle at 30% 30%, #ffd26a 0%, #e2b100 40%, #c08a00 100%);  
+}  
+.brand__name { font-weight: 700; color: $gold-main; font-size: 1.1rem; }  
+.brand__tag { font-size: .8rem; color: $muted; }  
+
+// 4) ویترین / کارت‌ها  
+.grid {  
+  display: grid;
+   gap: 20
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

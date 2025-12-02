@@ -1,0 +1,19 @@
+<div class="flex-container" >
+
+    <div style="padding: 72px 0 0 0;" (click)="prev()" *ngIf="prevClick">
+    <mat-icon style="color: darkslategray;cursor: pointer;">keyboard_arrow_right</mat-icon>
+    </div>
+
+    <div *ngFor="let item of items; let i = index" (click) = "chosseProducte(item.icon)">
+        <div class="flex-item" 
+        [ngStyle]="{'display' : i >= startScroll && i <= endScrolll ? 'block': 'none'}">
+            <img [src]="item.image" alt="">
+            <p>{{item.label}}</p>
+        </div>
+    </div> 
+
+    <div style="padding: 72px 0 0 0;" (click)="next()" *ngIf="nextClick">
+    <mat-icon style="color: darkslategray;cursor: pointer;">keyboard_arrow_left</mat-icon>
+    </div>
+
+</div>

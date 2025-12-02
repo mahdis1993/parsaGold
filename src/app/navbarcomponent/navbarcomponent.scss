@@ -1,0 +1,99 @@
+$bg: #1f1f1f;
+$fg: #fff;
+$accent: #4caf50;
+@import '../../styles.scss';
+
+.navbar {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $beige;
+  color: $fg;
+  padding: 1.5rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  direction: ltr;
+
+  .brand a {
+    color: $fg;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .menu-toggle {
+    background: transparent;
+    border: none;
+    color: $fg;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: none; // نمایش داده می‌شود فقط در موبایل (با media query پایین‌تر از 800px)
+    .bar {
+      display: block;
+      width: 22px;
+      height: 3px;
+      background: $fg;
+      margin: 4px 0;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    direction: rtl;
+
+    li a {
+      color: $title-color;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      transition: background 0.2s ease;
+     cursor: pointer;
+    }
+    li a:hover {
+      background: rgba(255,255,255,0.08);
+    }
+  }
+
+  // حالت موبایل
+  @media (max-width: 800px) {
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: $bg;
+      flex-direction: column;
+      align-items: stretch;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.25s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+
+      &.open {
+        max-height: 500px; // مقدار دلخواه برای نمایش کامل
+      }
+
+      &.mobile {
+        // اضافه‌کاری در صورت نیاز
+      }
+
+      li {
+        width: 100%;
+        text-align: left;
+        padding: 0.75rem 1rem;
+      }
+    }
+  }
+}

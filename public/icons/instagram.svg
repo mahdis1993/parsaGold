@@ -1,0 +1,10 @@
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Instagram Icon" role="img">
+  <!-- بدنه آیکون—مستطیل با گوشه‌های گرد -->
+  <rect x="3" y="3" width="18" height="18" rx="5" fill="#E1306C"/>
+  <!-- حفره درون آیکون (دوربین) -->
+  <rect x="7" y="7" width="10" height="10" rx="3" fill="white"/>
+  <!-- لنز دوربین -->
+  <circle cx="12" cy="12" r="3" fill="#E1306C"/>
+  <!-- حلقه کوچیک در گوشه بالا راست برای شبیه‌سازی لنز بیرونی (آپشنال) -->
+  <circle cx="17" cy="7" r="1.5" fill="white" />
+</svg>

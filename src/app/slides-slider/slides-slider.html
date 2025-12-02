@@ -1,0 +1,33 @@
+<div>
+  <h1 class="h1-immerKaufen">پر فروش ترین ها:</h1>
+</div>
+<div class="swiper-container" *ngIf="slidesSwipp2?.length">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide" *ngFor="let slide of slidesSwipp2">
+      <div class="slide-content">
+        <img [src]="slide.image" alt="">
+        <p style="color: gray;">{{slide.caption}}</p>
+        {{ slide.label }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="swiper-pagination"></div>
+
+  <!-- Navigation -->
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+
+
+<div class="center">
+  <div *ngFor="let slide of slidesSwipp2">
+     <div class="slide-content">
+        <img [src]="slide.image" alt="">
+        <p style="color: gray;">{{slide.caption}}</p>
+        {{ slide.label }}
+      </div>
+  </div>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, totam.</p>
+</div>

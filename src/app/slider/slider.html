@@ -1,0 +1,25 @@
+<div class="slider" (mouseenter)="clearAutoSlide()" (mouseleave)="startAutoSlide()">
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita, facere?</p>
+  <div class="slides" [style.transform]=" 'translateX(-' + (currentIndex * 100) + '%)'">
+    <div class="slide" *ngFor="let s of slides">
+      <img [src]="s.image" [alt]="s.title" />
+      <div class="caption">
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="nav prev" (click)="prev()">‹</button>
+  <button class="nav next" (click)="next()">›</button>
+
+  <div class="dots">
+    <span
+      class="dot"
+      *ngFor="let s of slides; let i = index"
+      [class.active]="i === currentIndex"
+      (click)="goTo(i)"
+    ></span>
+  </div>
+</div>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum, libero.</p>

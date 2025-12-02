@@ -1,0 +1,129 @@
+.banner-page {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  height: auto;
+}
+
+.left-column {
+  width: 20%;           /* اندازه چپ: حدوداً 30% */
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: auto;
+}
+
+.left-column .card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.left-column .card img {
+  width: 100%;
+  height: 192px;
+  display: block;
+}
+
+.right-slider {
+  width: 80%;            /* اندازه راست: 70% */
+  position: relative;
+  background: #f6f6f6;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider {
+  width: 100%;
+  height: 420px;
+  position: relative;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.controls {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.controls button {
+  border: none;
+  background: rgba(0,0,0,.5);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* gallery.component.css */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.card .caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+
+
+@media (max-width: 1024px) {
+  .banner-page {
+    gap: 12px;
+  }
+  .left-column { width: 28%; }
+  .right-slider { width: 72%; }
+}
+@media (max-width: 800px) {
+  .banner-page {
+    flex-direction: column;
+  }
+  .left-column {
+    width: 100%;
+  }
+  .right-slider {
+    width: 100%;
+  }
+  .slider { height: 280px; }
+}

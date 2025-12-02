@@ -1,0 +1,21 @@
+<nav class="navbar" [class.open]="isOpen">
+  <div class="brand">
+    <a routerLink="/">
+    پارسا گلد گالری
+    </a>
+  </div>
+  <button class="menu-toggle" aria-label="Open Menu" (click)="toggleMenu()" *ngIf="isMobile">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+<mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="home"></mat-icon>
+  <ul class="nav-links"  [class.mobile]="isMobile" [class.open]="isOpen" role="navigation" aria-label="Main">
+    <li><a routerLink="/home" (click)="closeMenu()">خانه</a></li>
+    <li><a routerLink="/service" (click)="closeMenu()">خدمات</a></li>
+    <li><a routerLink="/news" (click)="closeMenu()">اخبار</a></li>
+    <li><a routerLink="/contact-us" (click)="closeMenu()">تماس با ما</a></li>
+  </ul>
+</nav>
+
+
